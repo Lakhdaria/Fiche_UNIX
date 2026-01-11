@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche de Révision UNIX - Partiel</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #1a1a2e;
+            color: #eee;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container { max-width: 1200px; margin: 0 auto; }
+        
+        h1 {
+            text-align: center;
+            color: #00d4ff;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(0,212,255,0.3);
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        
+        .toc {
+            background: #252542;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .toc h2 { color: #00d4ff; margin-bottom: 15px; }
+        .toc ul { list-style: none; columns: 2; }
+        .toc li { margin: 5px 0; }
+        .toc a { color: #7c3aed; text-decoration: none; }
+        .toc a:hover { text-decoration: underline; }
+        
+        section {
+            background: #16213e;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid #00d4ff;
+        }
+        
+        h2 {
+            color: #00d4ff;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h3 {
+            color: #f59e0b;
+            font-size: 1.2rem;
+            margin: 20px 0 12px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 5px;
+        }
+        
+        h4 {
+            color: #10b981;
+            margin: 15px 0 10px;
+        }
+        
+        p { margin-bottom: 12px; }
+        
+        .important {
+            background: linear-gradient(135deg, rgba(239,68,68,0.2), rgba(239,68,68,0.05));
+            border: 1px solid rgba(239,68,68,0.4);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .important strong { color: #ef4444; }
+        
+        .tip {
+            background: linear-gradient(135deg, rgba(16,185,129,0.2), rgba(16,185,129,0.05));
+            border: 1px solid rgba(16,185,129,0.4);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .tip strong { color: #10b981; }
+        
+        .exam-box {
+            background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(124,58,237,0.05));
+            border: 1px solid rgba(124,58,237,0.4);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .exam-box strong { color: #a78bfa; }
+        
+        code {
+            background: #0d1117;
+            color: #39d353;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', 'Consolas', monospace;
+            font-size: 0.9em;
+        }
+        
+        pre {
+            background: #0d1117;
+            border-radius: 8px;
+            padding: 15px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 3px solid #39d353;
+            font-family: 'JetBrains Mono', 'Consolas', monospace;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+        
+        pre .prompt { color: #39d353; }
+        pre .comment { color: #6e7681; font-style: italic; }
+        pre .output { color: #8b949e; }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.95rem;
+        }
+        
+        th, td {
+            border: 1px solid #333;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background: #252542;
+            color: #00d4ff;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) { background: rgba(255,255,255,0.03); }
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        
+        .card {
+            background: #1a1a2e;
+            border-radius: 8px;
+            padding: 15px;
+            border: 1px solid #333;
+        }
+        
+        .card h4 { margin-top: 0; }
+        
+        .highlight { color: #f59e0b; font-weight: 600; }
+        .green { color: #10b981; }
+        .red { color: #ef4444; }
+        .blue { color: #00d4ff; }
+        .purple { color: #a78bfa; }
+        
+        ul, ol { margin-left: 25px; margin-bottom: 15px; }
+        li { margin: 8px 0; }
+        
+        .formula {
+            background: #252542;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.2rem;
+            margin: 15px 0;
+        }
+        
+        .piege {
+            background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(245,158,11,0.05));
+            border: 1px solid rgba(245,158,11,0.4);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .piege-title { color: #f59e0b; font-weight: 700; margin-bottom: 10px; }
+        
+        @media print {
+            body { background: white; color: black; }
+            section { border: 1px solid #ccc; page-break-inside: avoid; }
+            pre { background: #f5f5f5; border-color: #10b981; }
+            code { background: #eee; color: #333; }
+            h1, h2 { color: #0066cc; }
+            h3 { color: #cc6600; }
+            .important, .tip, .exam-box, .piege { border-width: 2px; }
+        }
+        
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            h1 { font-size: 1.8rem; }
+            .toc ul { columns: 1; }
+            section { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐧 Fiche de Révision UNIX</h1>
+        <p class="subtitle">Langage de Commandes - Objectif 20/20 au Partiel</p>
+        
+        <nav class="toc">
+            <h2>📑 Sommaire</h2>
+            <ul>
+                <li><a href="#arbo">1. Arborescence UNIX</a></li>
+                <li><a href="#nav">2. Navigation & Commandes de base</a></li>
+                <li><a href="#perm">3. Permissions & Droits</a></li>
+                <li><a href="#chmod">4. chmod & umask</a></li>
+                <li><a href="#ls">5. Interpréter ls -l</a></li>
+                <li><a href="#redir">6. Redirections</a></li>
+                <li><a href="#pipes">7. Pipes & Enchaînements</a></li>
+                <li><a href="#var">8. Variables</a></li>
+                <li><a href="#scripts">9. Scripts Shell</a></li>
+                <li><a href="#glob">10. Caractères spéciaux (Globbing)</a></li>
+                <li><a href="#filtres">11. Filtres (grep, sort, etc.)</a></li>
+                <li><a href="#find">12. La commande find</a></li>
+                <li><a href="#pieges">13. Pièges classiques</a></li>
+                <li><a href="#resume">14. Résumé express</a></li>
+            </ul>
+        </nav>
+
+        <!-- SECTION 1: ARBORESCENCE -->
+        <section id="arbo">
+            <h2>📁 1. Arborescence UNIX</h2>
+            
+            <h3>Structure standard</h3>
+            <table>
+                <tr><th>Répertoire</th><th>Description</th><th>Analogie</th></tr>
+                <tr><td><code>/</code></td><td>Racine du système</td><td>Entrée de l'immeuble</td></tr>
+                <tr><td><code>/home</code></td><td>Répertoires personnels des utilisateurs</td><td>Appartements</td></tr>
+                <tr><td><code>/usr</code></td><td>Applications et programmes</td><td>Salle commune</td></tr>
+                <tr><td><code>/bin</code></td><td>Commandes essentielles</td><td>Outils de base</td></tr>
+                <tr><td><code>/sbin</code></td><td>Commandes système (admin)</td><td>Outils du gardien</td></tr>
+                <tr><td><code>/etc</code></td><td>Fichiers de configuration</td><td>Bureau du gardien</td></tr>
+                <tr><td><code>/tmp</code></td><td>Fichiers temporaires</td><td>Poubelle (vidée au redémarrage)</td></tr>
+                <tr><td><code>/var</code></td><td>Données variables (logs, etc.)</td><td>Archives</td></tr>
+                <tr><td><code>/dev</code></td><td>Fichiers de périphériques</td><td>Prises électriques</td></tr>
+                <tr><td><code>/proc</code></td><td>Processus en cours</td><td>Tableau d'affichage</td></tr>
+            </table>
+            
+            <h3>Chemins absolus vs relatifs</h3>
+            <div class="grid-2">
+                <div class="card">
+                    <h4 class="blue">Chemin absolu</h4>
+                    <p>Commence par <code>/</code></p>
+                    <p>Exemple : <code>/home/alice/documents</code></p>
+                    <p>Toujours le même, peu importe où on est</p>
+                </div>
+                <div class="card">
+                    <h4 class="green">Chemin relatif</h4>
+                    <p>Ne commence PAS par <code>/</code></p>
+                    <p>Exemple : <code>documents/projet</code></p>
+                    <p>Dépend du répertoire courant</p>
+                </div>
+            </div>
+            
+            <h3>Raccourcis essentiels</h3>
+            <table>
+                <tr><th>Symbole</th><th>Signification</th><th>Exemple</th></tr>
+                <tr><td><code>.</code></td><td>Répertoire courant</td><td><code>./script.sh</code></td></tr>
+                <tr><td><code>..</code></td><td>Répertoire parent</td><td><code>cd ..</code></td></tr>
+                <tr><td><code>~</code></td><td>Répertoire personnel</td><td><code>cd ~</code></td></tr>
+                <tr><td><code>-</code></td><td>Répertoire précédent (avec cd)</td><td><code>cd -</code></td></tr>
+            </table>
+        </section>
+
+        <!-- SECTION 2: NAVIGATION -->
+        <section id="nav">
+            <h2>⌨️ 2. Navigation & Commandes de base</h2>
+            
+            <h3>Navigation</h3>
+            <table>
+                <tr><th>Commande</th><th>Action</th><th>Exemple</th></tr>
+                <tr><td><code>pwd</code></td><td>Affiche le répertoire courant</td><td><code>pwd</code> → <code>/home/alice</code></td></tr>
+                <tr><td><code>cd chemin</code></td><td>Change de répertoire</td><td><code>cd /usr/bin</code></td></tr>
+                <tr><td><code>cd ..</code></td><td>Remonte au parent</td><td></td></tr>
+                <tr><td><code>cd</code> ou <code>cd ~</code></td><td>Retour au home</td><td></td></tr>
+                <tr><td><code>ls</code></td><td>Liste le contenu</td><td></td></tr>
+                <tr><td><code>ls -l</code></td><td>Liste détaillée</td><td></td></tr>
+                <tr><td><code>ls -a</code></td><td>Avec fichiers cachés (.)</td><td></td></tr>
+                <tr><td><code>ls -la</code></td><td>Détaillée + cachés</td><td></td></tr>
+                <tr><td><code>ls -R</code></td><td>Récursif</td><td></td></tr>
+                <tr><td><code>ls -F</code></td><td>Ajoute / aux répertoires, * aux exécutables</td><td></td></tr>
+            </table>
+            
+            <h3>Manipulation de fichiers</h3>
+            <table>
+                <tr><th>Commande</th><th>Action</th><th>⚠️ Attention</th></tr>
+                <tr><td><code>cat fichier</code></td><td>Affiche le contenu</td><td></td></tr>
+                <tr><td><code>more fichier</code></td><td>Affiche page par page</td><td></td></tr>
+                <tr><td><code>less fichier</code></td><td>Comme more, mais mieux</td><td></td></tr>
+                <tr><td><code>cp src dest</code></td><td>Copie</td><td class="red">Écrase si dest existe !</td></tr>
+                <tr><td><code>cp -r src dest</code></td><td>Copie récursive (répertoires)</td><td></td></tr>
+                <tr><td><code>mv src dest</code></td><td>Déplace OU renomme</td><td></td></tr>
+                <tr><td><code>rm fichier</code></td><td>Supprime</td><td class="red">PAS DE CORBEILLE !</td></tr>
+                <tr><td><code>rm -i fichier</code></td><td>Supprime avec confirmation</td><td></td></tr>
+                <tr><td><code>rm -r rep</code></td><td>Supprime répertoire récursivement</td><td class="red">TRÈS DANGEREUX</td></tr>
+                <tr><td><code>mkdir rep</code></td><td>Crée un répertoire</td><td></td></tr>
+                <tr><td><code>rmdir rep</code></td><td>Supprime répertoire VIDE</td><td></td></tr>
+            </table>
+            
+            <div class="important">
+                <strong>⚠️ DANGER :</strong> <code>rm</code> n'a PAS de corbeille ! Suppression définitive. Toujours utiliser <code>rm -i</code> pour confirmation.
+            </div>
+        </section>
+
+        <!-- SECTION 3: PERMISSIONS -->
+        <section id="perm">
+            <h2>🔐 3. Permissions & Droits</h2>
+            
+            <h3>Les 3 catégories d'utilisateurs</h3>
+            <table>
+                <tr><th>Catégorie</th><th>Lettre</th><th>Description</th></tr>
+                <tr><td>User (propriétaire)</td><td><code>u</code></td><td>Celui qui a créé le fichier</td></tr>
+                <tr><td>Group</td><td><code>g</code></td><td>Membres du groupe du fichier</td></tr>
+                <tr><td>Others</td><td><code>o</code></td><td>Tous les autres</td></tr>
+                <tr><td>All</td><td><code>a</code></td><td>Les trois catégories</td></tr>
+            </table>
+            
+            <h3>Les 3 types de droits</h3>
+            <table>
+                <tr><th>Droit</th><th>Lettre</th><th>Valeur octale</th><th>Sur FICHIER</th><th>Sur RÉPERTOIRE</th></tr>
+                <tr><td>Read</td><td><code>r</code></td><td class="highlight">4</td><td>Lire le contenu</td><td>Lister le contenu (ls)</td></tr>
+                <tr><td>Write</td><td><code>w</code></td><td class="highlight">2</td><td>Modifier</td><td>Créer/supprimer des fichiers</td></tr>
+                <tr><td>Execute</td><td><code>x</code></td><td class="highlight">1</td><td>Exécuter</td><td><strong>Traverser (cd)</strong></td></tr>
+            </table>
+            
+            <div class="exam-box">
+                <strong>🎯 QUESTION CLASSIQUE :</strong> Que signifie x sur un répertoire ?<br>
+                <strong>Réponse :</strong> x permet de TRAVERSER le répertoire (faire cd dedans). Sans x, même avec r, on ne peut pas accéder au contenu !
+            </div>
+            
+            <h3>Structure des permissions</h3>
+            <div class="formula">
+                <code>-rwxr-xr--</code> = <span class="blue">type</span> + <span class="green">user</span> + <span class="purple">group</span> + <span class="highlight">others</span>
+            </div>
+            
+            <pre>
+-rwxr-xr--
+│└┬┘└┬┘└┬┘
+│ │  │  └── Others : r-- (lecture seule)
+│ │  └───── Group  : r-x (lecture + exécution)
+│ └──────── User   : rwx (tous les droits)
+└────────── Type   : - = fichier, d = répertoire, l = lien</pre>
+        </section>
+
+        <!-- SECTION 4: CHMOD & UMASK -->
+        <section id="chmod">
+            <h2>🔢 4. chmod & umask</h2>
+            
+            <h3>Calcul octal des permissions</h3>
+            <div class="formula">
+                <code>r</code> = <span class="highlight">4</span> &nbsp;&nbsp;|&nbsp;&nbsp;
+                <code>w</code> = <span class="highlight">2</span> &nbsp;&nbsp;|&nbsp;&nbsp;
+                <code>x</code> = <span class="highlight">1</span> &nbsp;&nbsp;|&nbsp;&nbsp;
+                <code>-</code> = <span class="highlight">0</span>
+            </div>
+            
+            <h4>Exemples de conversion</h4>
+            <table>
+                <tr><th>Symbolique</th><th>Calcul</th><th>Octal</th></tr>
+                <tr><td><code>rwx</code></td><td>4+2+1</td><td class="highlight">7</td></tr>
+                <tr><td><code>rw-</code></td><td>4+2+0</td><td class="highlight">6</td></tr>
+                <tr><td><code>r-x</code></td><td>4+0+1</td><td class="highlight">5</td></tr>
+                <tr><td><code>r--</code></td><td>4+0+0</td><td class="highlight">4</td></tr>
+                <tr><td><code>-wx</code></td><td>0+2+1</td><td class="highlight">3</td></tr>
+                <tr><td><code>-w-</code></td><td>0+2+0</td><td class="highlight">2</td></tr>
+                <tr><td><code>--x</code></td><td>0+0+1</td><td class="highlight">1</td></tr>
+                <tr><td><code>---</code></td><td>0+0+0</td><td class="highlight">0</td></tr>
+            </table>
+            
+            <h4>Exemples complets</h4>
+            <table>
+                <tr><th>Permissions</th><th>Octal</th><th>Description</th></tr>
+                <tr><td><code>rwxr-xr-x</code></td><td><code>755</code></td><td>Standard pour exécutables/répertoires</td></tr>
+                <tr><td><code>rw-r--r--</code></td><td><code>644</code></td><td>Standard pour fichiers</td></tr>
+                <tr><td><code>rwx------</code></td><td><code>700</code></td><td>Privé (proprio seulement)</td></tr>
+                <tr><td><code>rw-rw----</code></td><td><code>660</code></td><td>Proprio + groupe</td></tr>
+                <tr><td><code>rwxr-x---</code></td><td><code>750</code></td><td>Proprio + groupe (lecture)</td></tr>
+            </table>
+            
+            <h3>Commande chmod</h3>
+            <h4>Notation octale</h4>
+            <pre>
+<span class="prompt">$</span> chmod 755 fichier    <span class="comment"># rwxr-xr-x</span>
+<span class="prompt">$</span> chmod 644 fichier    <span class="comment"># rw-r--r--</span>
+<span class="prompt">$</span> chmod 700 fichier    <span class="comment"># rwx------</span></pre>
+            
+            <h4>Notation symbolique</h4>
+            <pre>
+<span class="prompt">$</span> chmod u+x fichier    <span class="comment"># Ajoute x au propriétaire</span>
+<span class="prompt">$</span> chmod g-w fichier    <span class="comment"># Retire w au groupe</span>
+<span class="prompt">$</span> chmod o=r fichier    <span class="comment"># Others = lecture seule</span>
+<span class="prompt">$</span> chmod a+r fichier    <span class="comment"># Ajoute r à tous</span>
+<span class="prompt">$</span> chmod u=rwx,g=rx,o= fichier  <span class="comment"># 750</span></pre>
+            
+            <h3>umask - Masque de création</h3>
+            <div class="tip">
+                <strong>💡 Principe :</strong> umask définit les droits à RETIRER lors de la création d'un fichier ou répertoire.
+            </div>
+            
+            <table>
+                <tr><th>Type</th><th>Droits de base</th><th>umask 022</th><th>Résultat</th></tr>
+                <tr><td>Fichier</td><td>666 (rw-rw-rw-)</td><td>- 022</td><td><code>644</code> (rw-r--r--)</td></tr>
+                <tr><td>Répertoire</td><td>777 (rwxrwxrwx)</td><td>- 022</td><td><code>755</code> (rwxr-xr-x)</td></tr>
+            </table>
+            
+            <h4>Exemples d'umask</h4>
+            <table>
+                <tr><th>umask</th><th>Fichier créé</th><th>Répertoire créé</th></tr>
+                <tr><td><code>022</code></td><td>644 (rw-r--r--)</td><td>755 (rwxr-xr-x)</td></tr>
+                <tr><td><code>027</code></td><td>640 (rw-r-----)</td><td>750 (rwxr-x---)</td></tr>
+                <tr><td><code>077</code></td><td>600 (rw-------)</td><td>700 (rwx------)</td></tr>
+                <tr><td><code>002</code></td><td>664 (rw-rw-r--)</td><td>775 (rwxrwxr-x)</td></tr>
+            </table>
+            
+            <pre>
+<span class="prompt">$</span> umask           <span class="comment"># Affiche la valeur actuelle</span>
+<span class="output">0022</span>
+<span class="prompt">$</span> umask 077       <span class="comment"># Change le masque</span></pre>
+        </section>
+
+        <!-- SECTION 5: LS -L -->
+        <section id="ls">
+            <h2>📋 5. Interpréter ls -l</h2>
+            
+            <h3>Décomposition complète</h3>
+            <pre>
+<span class="prompt">$</span> ls -l
+-rwxr-x--- 2 alice dev 4096 Jan 15 10:30 rapport.pdf
+│└┬─┘└┬┘└┬┘ │  │    │   │        │         └── Nom du fichier
+│ │   │  │  │  │    │   │        └── Date de dernière modification
+│ │   │  │  │  │    │   └── Taille en octets
+│ │   │  │  │  │    └── Groupe propriétaire
+│ │   │  │  │  └── Propriétaire (user)
+│ │   │  │  └── Nombre de liens (hard links)
+│ │   │  └── Droits des autres (others)
+│ │   └── Droits du groupe (group)
+│ └── Droits du propriétaire (user)
+└── Type de fichier</pre>
+            
+            <h3>Types de fichiers</h3>
+            <table>
+                <tr><th>Caractère</th><th>Type</th></tr>
+                <tr><td><code>-</code></td><td>Fichier régulier</td></tr>
+                <tr><td><code>d</code></td><td>Répertoire (directory)</td></tr>
+                <tr><td><code>l</code></td><td>Lien symbolique</td></tr>
+                <tr><td><code>c</code></td><td>Périphérique caractère</td></tr>
+                <tr><td><code>b</code></td><td>Périphérique bloc</td></tr>
+                <tr><td><code>p</code></td><td>Tube nommé (pipe)</td></tr>
+                <tr><td><code>s</code></td><td>Socket</td></tr>
+            </table>
+            
+            <div class="exam-box">
+                <strong>🎯 QUESTION TYPE PARTIEL :</strong><br>
+                Soit la sortie : <code>drwxr-x--- 3 bob staff 4096 Dec 1 09:00 projet</code><br><br>
+                <strong>1.</strong> Type ? → <span class="green">Répertoire (d)</span><br>
+                <strong>2.</strong> Permissions du groupe ? → <span class="green">r-x (lecture + traversée)</span><br>
+                <strong>3.</strong> Valeur octale ? → <span class="green">750</span><br>
+                <strong>4.</strong> Que signifie le 3 ? → <span class="green">Nombre de liens (sous-répertoires + . + ..)</span>
+            </div>
+        </section>
+
+        <!-- SECTION 6: REDIRECTIONS -->
+        <section id="redir">
+            <h2>🔀 6. Redirections</h2>
+            
+            <h3>Les 3 flux standard</h3>
+            <table>
+                <tr><th>Flux</th><th>Numéro</th><th>Description</th><th>Par défaut</th></tr>
+                <tr><td><code>stdin</code></td><td>0</td><td>Entrée standard</td><td>Clavier</td></tr>
+                <tr><td><code>stdout</code></td><td>1</td><td>Sortie standard</td><td>Écran</td></tr>
+                <tr><td><code>stderr</code></td><td>2</td><td>Sortie d'erreur</td><td>Écran</td></tr>
+            </table>
+            
+            <h3>Opérateurs de redirection</h3>
+            <table>
+                <tr><th>Opérateur</th><th>Action</th><th>Exemple</th></tr>
+                <tr><td><code>&lt;</code></td><td>Redirige l'entrée depuis un fichier</td><td><code>wc &lt; fichier</code></td></tr>
+                <tr><td><code>&gt;</code></td><td>Redirige sortie vers fichier <span class="red">(ÉCRASE)</span></td><td><code>ls &gt; liste.txt</code></td></tr>
+                <tr><td><code>&gt;&gt;</code></td><td>Redirige sortie vers fichier <span class="green">(AJOUTE)</span></td><td><code>date &gt;&gt; log.txt</code></td></tr>
+                <tr><td><code>2&gt;</code></td><td>Redirige les erreurs</td><td><code>cmd 2&gt; erreurs.log</code></td></tr>
+                <tr><td><code>2&gt;&gt;</code></td><td>Ajoute les erreurs</td><td><code>cmd 2&gt;&gt; erreurs.log</code></td></tr>
+                <tr><td><code>&gt; f 2&gt;&1</code></td><td>Sortie + erreurs vers même fichier</td><td><code>make &gt; build.log 2&gt;&1</code></td></tr>
+                <tr><td><code>&amp;&gt;</code></td><td>Idem (syntaxe courte bash)</td><td><code>make &amp;&gt; build.log</code></td></tr>
+            </table>
+            
+            <div class="piege">
+                <div class="piege-title">⚠️ PIÈGE : Ordre de 2>&1</div>
+                <p><span class="red">❌ FAUX :</span> <code>cmd 2>&1 > fichier</code> → Les erreurs vont à l'écran !</p>
+                <p><span class="green">✅ VRAI :</span> <code>cmd > fichier 2>&1</code> → Tout dans le fichier</p>
+                <p><strong>Règle :</strong> <code>2>&1</code> redirige stderr vers où stdout pointe ACTUELLEMENT</p>
+            </div>
+            
+            <h3>Here Document (<<)</h3>
+            <pre>
+<span class="prompt">$</span> cat &lt;&lt;FIN
+Ceci est un texte
+sur plusieurs lignes
+FIN
+<span class="output">Ceci est un texte
+sur plusieurs lignes</span></pre>
+            
+            <h3>/dev/null - Le trou noir</h3>
+            <pre>
+<span class="prompt">$</span> cmd > /dev/null          <span class="comment"># Ignore la sortie</span>
+<span class="prompt">$</span> cmd 2> /dev/null         <span class="comment"># Ignore les erreurs</span>
+<span class="prompt">$</span> cmd > /dev/null 2>&1     <span class="comment"># Ignore tout</span></pre>
+        </section>
+
+        <!-- SECTION 7: PIPES -->
+        <section id="pipes">
+            <h2>🔗 7. Pipes & Enchaînements</h2>
+            
+            <h3>Le pipe (|)</h3>
+            <div class="tip">
+                <strong>💡 Principe :</strong> La sortie de la commande de gauche devient l'entrée de celle de droite.
+            </div>
+            
+            <pre>
+commande1 | commande2 | commande3
+    │          ↑│         ↑
+    └──────────┘└─────────┘
+       stdout      stdout
+       → stdin     → stdin</pre>
+            
+            <h3>Exemples courants</h3>
+            <pre>
+<span class="prompt">$</span> ls | wc -l                      <span class="comment"># Compte les fichiers</span>
+<span class="prompt">$</span> cat fichier | grep "motif"      <span class="comment"># Filtre les lignes</span>
+<span class="prompt">$</span> ls -l | grep "^d"               <span class="comment"># Liste les répertoires</span>
+<span class="prompt">$</span> cat f | sort | uniq             <span class="comment"># Trie et dédoublonne</span>
+<span class="prompt">$</span> ps aux | grep bash              <span class="comment"># Processus bash</span>
+<span class="prompt">$</span> cat fichier | tr 'a-z' 'A-Z'    <span class="comment"># Majuscules</span></pre>
+            
+            <h3>Enchaînements de commandes</h3>
+            <table>
+                <tr><th>Syntaxe</th><th>Comportement</th></tr>
+                <tr><td><code>cmd1 ; cmd2</code></td><td>Exécute cmd2 après cmd1 (toujours)</td></tr>
+                <tr><td><code>cmd1 && cmd2</code></td><td>Exécute cmd2 seulement si cmd1 réussit (code 0)</td></tr>
+                <tr><td><code>cmd1 || cmd2</code></td><td>Exécute cmd2 seulement si cmd1 échoue</td></tr>
+            </table>
+            
+            <h3>Regroupements</h3>
+            <table>
+                <tr><th>Syntaxe</th><th>Effet</th></tr>
+                <tr><td><code>( cmd1; cmd2 )</code></td><td>Exécute dans un sous-shell (contexte séparé)</td></tr>
+                <tr><td><code>{ cmd1; cmd2; }</code></td><td>Regroupe dans le shell courant</td></tr>
+            </table>
+            
+            <pre>
+<span class="prompt">$</span> ( cd /tmp; ls )       <span class="comment"># Le cd n'affecte pas le shell parent</span>
+<span class="prompt">$</span> pwd
+<span class="output">/home/alice</span>             <span class="comment"># Toujours au même endroit</span>
+
+<span class="prompt">$</span> { cd /tmp; ls; }      <span class="comment"># Le cd affecte le shell courant</span>
+<span class="prompt">$</span> pwd
+<span class="output">/tmp</span>                    <span class="comment"># On a changé !</span></pre>
+        </section>
+
+        <!-- SECTION 8: VARIABLES -->
+        <section id="var">
+            <h2>📦 8. Variables</h2>
+            
+            <h3>Création et utilisation</h3>
+            <pre>
+<span class="prompt">$</span> VAR="valeur"          <span class="comment"># Création (PAS D'ESPACE autour du =)</span>
+<span class="prompt">$</span> echo $VAR             <span class="comment"># Utilisation</span>
+<span class="output">valeur</span>
+<span class="prompt">$</span> echo ${VAR}           <span class="comment"># Forme avec accolades</span>
+<span class="prompt">$</span> echo "${VAR}suite"    <span class="comment"># Pour délimiter le nom</span>
+<span class="output">valeursuite</span>
+<span class="prompt">$</span> unset VAR             <span class="comment"># Supprime la variable</span></pre>
+            
+            <div class="piege">
+                <div class="piege-title">⚠️ PIÈGE : Espaces dans l'affectation</div>
+                <p><span class="red">❌ FAUX :</span> <code>VAR = valeur</code> → Erreur ! "VAR: command not found"</p>
+                <p><span class="red">❌ FAUX :</span> <code>VAR= valeur</code> → Erreur !</p>
+                <p><span class="green">✅ VRAI :</span> <code>VAR=valeur</code> → PAS d'espace autour du =</p>
+            </div>
+            
+            <h3>Guillemets</h3>
+            <table>
+                <tr><th>Type</th><th>Comportement</th><th>Exemple</th></tr>
+                <tr><td><code>"..."</code> (doubles)</td><td>$VAR est interprété</td><td><code>echo "$VAR"</code> → valeur</td></tr>
+                <tr><td><code>'...'</code> (simples)</td><td>RIEN n'est interprété</td><td><code>echo '$VAR'</code> → $VAR</td></tr>
+                <tr><td><code>`...`</code> ou <code>$(...)</code></td><td>Substitution de commande</td><td><code>DATE=$(date)</code></td></tr>
+            </table>
+            
+            <h3>Variables spéciales (scripts)</h3>
+            <table>
+                <tr><th>Variable</th><th>Contenu</th></tr>
+                <tr><td><code>$0</code></td><td>Nom du script</td></tr>
+                <tr><td><code>$1</code> à <code>$9</code></td><td>Arguments 1 à 9</td></tr>
+                <tr><td><code>${10}</code></td><td>Arguments > 9 (avec accolades)</td></tr>
+                <tr><td><code>$#</code></td><td>Nombre d'arguments</td></tr>
+                <tr><td><code>$*</code></td><td>Tous les arguments (en une chaîne)</td></tr>
+                <tr><td><code>$@</code></td><td>Tous les arguments (séparément)</td></tr>
+                <tr><td><code>$?</code></td><td>Code retour de la dernière commande</td></tr>
+                <tr><td><code>$$</code></td><td>PID du shell courant</td></tr>
+            </table>
+            
+            <div class="exam-box">
+                <strong>🎯 QUESTION TYPE :</strong><br>
+                <code>./script.sh arg1 arg2 arg3</code><br><br>
+                <code>$0</code> = <span class="green">./script.sh</span><br>
+                <code>$1</code> = <span class="green">arg1</span><br>
+                <code>$2</code> = <span class="green">arg2</span><br>
+                <code>$#</code> = <span class="green">3</span> (nombre d'arguments, $0 non compté)
+            </div>
+            
+            <h3>Commandes shift et set</h3>
+            <pre>
+<span class="prompt">$</span> shift          <span class="comment"># Décale : $2→$1, $3→$2, etc. $# diminue de 1</span>
+<span class="prompt">$</span> shift 2        <span class="comment"># Décale de 2 positions</span>
+<span class="prompt">$</span> set -- a b c   <span class="comment"># Réinitialise $1=a, $2=b, $3=c</span></pre>
+        </section>
+
+        <!-- SECTION 9: SCRIPTS -->
+        <section id="scripts">
+            <h2>📜 9. Scripts Shell</h2>
+            
+            <h3>Structure d'un script</h3>
+            <pre>
+#!/bin/bash
+<span class="comment"># Commentaire</span>
+
+<span class="comment"># Variables</span>
+NOM="$1"
+
+<span class="comment"># Corps du script</span>
+echo "Bonjour $NOM"
+
+<span class="comment"># Code de retour</span>
+exit 0</pre>
+            
+            <h3>Le shebang</h3>
+            <pre>#!/bin/bash     <span class="comment"># Interprété par bash</span>
+#!/bin/sh       <span class="comment"># Interprété par sh (Bourne shell)</span>
+#!/bin/ksh      <span class="comment"># Interprété par ksh (Korn shell)</span></pre>
+            
+            <h3>Exécution d'un script</h3>
+            <pre>
+<span class="prompt">$</span> chmod +x script.sh    <span class="comment"># Rendre exécutable (obligatoire !)</span>
+<span class="prompt">$</span> ./script.sh           <span class="comment"># Exécuter (le ./ est nécessaire)</span>
+<span class="prompt">$</span> bash script.sh        <span class="comment"># Alternative sans chmod +x</span></pre>
+            
+            <div class="piege">
+                <div class="piege-title">⚠️ PIÈGE : Permission denied</div>
+                <p>Si tu as "Permission denied", c'est que tu as oublié <code>chmod +x</code></p>
+            </div>
+            
+            <h3>Codes de retour</h3>
+            <table>
+                <tr><th>Code</th><th>Signification</th></tr>
+                <tr><td><code>0</code></td><td>Succès</td></tr>
+                <tr><td><code>1-255</code></td><td>Erreur (code variable)</td></tr>
+            </table>
+            
+            <pre>
+<span class="prompt">$</span> ls fichier_existant
+<span class="prompt">$</span> echo $?
+<span class="output">0</span>                      <span class="comment"># Succès</span>
+
+<span class="prompt">$</span> ls fichier_inexistant
+<span class="output">ls: cannot access...: No such file</span>
+<span class="prompt">$</span> echo $?
+<span class="output">2</span>                      <span class="comment"># Erreur</span></pre>
+            
+            <h3>Structures de contrôle</h3>
+            <h4>Test et condition</h4>
+            <pre>
+if [ condition ]; then
+    commandes
+elif [ autre_condition ]; then
+    commandes
+else
+    commandes
+fi</pre>
+            
+            <h4>Tests courants</h4>
+            <table>
+                <tr><th>Test</th><th>Signification</th></tr>
+                <tr><td><code>[ -f fichier ]</code></td><td>Fichier existe et est régulier</td></tr>
+                <tr><td><code>[ -d rep ]</code></td><td>Répertoire existe</td></tr>
+                <tr><td><code>[ -e path ]</code></td><td>Existe (fichier ou répertoire)</td></tr>
+                <tr><td><code>[ -r fichier ]</code></td><td>Lisible</td></tr>
+                <tr><td><code>[ -w fichier ]</code></td><td>Modifiable</td></tr>
+                <tr><td><code>[ -x fichier ]</code></td><td>Exécutable</td></tr>
+                <tr><td><code>[ -z "$VAR" ]</code></td><td>Variable vide</td></tr>
+                <tr><td><code>[ -n "$VAR" ]</code></td><td>Variable non vide</td></tr>
+                <tr><td><code>[ "$a" = "$b" ]</code></td><td>Chaînes égales</td></tr>
+                <tr><td><code>[ "$a" != "$b" ]</code></td><td>Chaînes différentes</td></tr>
+                <tr><td><code>[ $a -eq $b ]</code></td><td>Nombres égaux</td></tr>
+                <tr><td><code>[ $a -lt $b ]</code></td><td>a < b</td></tr>
+                <tr><td><code>[ $a -gt $b ]</code></td><td>a > b</td></tr>
+            </table>
+            
+            <h4>Boucles</h4>
+            <pre>
+<span class="comment"># Boucle for</span>
+for i in 1 2 3; do
+    echo $i
+done
+
+for f in *.txt; do
+    echo "Fichier: $f"
+done
+
+<span class="comment"># Boucle while</span>
+while [ condition ]; do
+    commandes
+done</pre>
+        </section>
+
+        <!-- SECTION 10: GLOBBING -->
+        <section id="glob">
+            <h2>✨ 10. Caractères spéciaux (Globbing)</h2>
+            
+            <div class="important">
+                <strong>⚠️ IMPORTANT :</strong> C'est le SHELL qui fait l'expansion des caractères spéciaux AVANT d'appeler la commande !
+            </div>
+            
+            <h3>Caractères génériques</h3>
+            <table>
+                <tr><th>Caractère</th><th>Signification</th><th>Exemple</th><th>Match</th></tr>
+                <tr><td><code>*</code></td><td>0 ou plusieurs caractères</td><td><code>*.txt</code></td><td>a.txt, fichier.txt</td></tr>
+                <tr><td><code>?</code></td><td>Exactement 1 caractère</td><td><code>file?</code></td><td>file1, fileA</td></tr>
+                <tr><td><code>[abc]</code></td><td>Un caractère parmi a, b, c</td><td><code>[abc]*</code></td><td>a1, bob, cat</td></tr>
+                <tr><td><code>[a-z]</code></td><td>Un caractère dans la plage</td><td><code>*[0-9]</code></td><td>file1, test9</td></tr>
+                <tr><td><code>[!abc]</code> ou <code>[^abc]</code></td><td>Un caractère SAUF a, b, c</td><td><code>[!a]*</code></td><td>bob, test</td></tr>
+            </table>
+            
+            <h3>Exemples pratiques</h3>
+            <pre>
+<span class="prompt">$</span> ls *.c              <span class="comment"># Fichiers .c</span>
+<span class="prompt">$</span> ls file?.txt        <span class="comment"># file1.txt, fileA.txt</span>
+<span class="prompt">$</span> ls *[0-9][0-9]*     <span class="comment"># Contient 2 chiffres consécutifs</span>
+<span class="prompt">$</span> ls [A-Z]*           <span class="comment"># Commence par majuscule</span>
+<span class="prompt">$</span> ls *.[ch]           <span class="comment"># Fichiers .c et .h</span></pre>
+            
+            <h3>Échappement</h3>
+            <table>
+                <tr><th>Méthode</th><th>Effet</th><th>Exemple</th></tr>
+                <tr><td><code>\</code></td><td>Échappe le caractère suivant</td><td><code>rm \*.txt</code> → supprime le fichier nommé *.txt</td></tr>
+                <tr><td><code>'...'</code></td><td>Aucune interprétation</td><td><code>echo '*.txt'</code> → affiche *.txt</td></tr>
+                <tr><td><code>"..."</code></td><td>Interprétation partielle ($, \, `)</td><td><code>echo "*.txt"</code> → affiche *.txt</td></tr>
+            </table>
+            
+            <div class="piege">
+                <div class="piege-title">⚠️ PIÈGE : rm *</div>
+                <p><code>rm *</code> supprime TOUS les fichiers du répertoire courant !</p>
+                <p>Le shell expand * AVANT d'appeler rm.</p>
+                <p>Pour supprimer un fichier nommé littéralement <code>*</code> : <code>rm \*</code> ou <code>rm '*'</code></p>
+            </div>
+        </section>
+
+        <!-- SECTION 11: FILTRES -->
+        <section id="filtres">
+            <h2>🔍 11. Filtres</h2>
+            
+            <h3>grep - Recherche de motifs</h3>
+            <table>
+                <tr><th>Commande</th><th>Action</th></tr>
+                <tr><td><code>grep motif fichier</code></td><td>Lignes contenant "motif"</td></tr>
+                <tr><td><code>grep -i motif</code></td><td>Ignore la casse</td></tr>
+                <tr><td><code>grep -v motif</code></td><td>Lignes NE contenant PAS</td></tr>
+                <tr><td><code>grep -c motif</code></td><td>Compte les lignes matchées</td></tr>
+                <tr><td><code>grep -n motif</code></td><td>Affiche les numéros de ligne</td></tr>
+                <tr><td><code>grep -l motif *</code></td><td>Liste les fichiers contenant</td></tr>
+                <tr><td><code>grep "^motif"</code></td><td>Commence par "motif"</td></tr>
+                <tr><td><code>grep "motif$"</code></td><td>Finit par "motif"</td></tr>
+            </table>
+            
+            <h3>sort - Tri</h3>
+            <table>
+                <tr><th>Option</th><th>Action</th></tr>
+                <tr><td><code>sort fichier</code></td><td>Tri alphabétique</td></tr>
+                <tr><td><code>sort -r</code></td><td>Tri inverse</td></tr>
+                <tr><td><code>sort -n</code></td><td>Tri numérique</td></tr>
+                <tr><td><code>sort -k2</code></td><td>Tri sur le 2ème champ</td></tr>
+                <tr><td><code>sort -t: -k3</code></td><td>Séparateur : et 3ème champ</td></tr>
+            </table>
+            
+            <h3>uniq - Suppression des doublons</h3>
+            <div class="piege">
+                <div class="piege-title">⚠️ PIÈGE : uniq seul</div>
+                <p>uniq ne supprime que les doublons <strong>CONSÉCUTIFS</strong> !</p>
+                <p>Toujours utiliser : <code>sort | uniq</code></p>
+            </div>
+            
+            <table>
+                <tr><th>Option</th><th>Action</th></tr>
+                <tr><td><code>uniq</code></td><td>Supprime doublons consécutifs</td></tr>
+                <tr><td><code>uniq -c</code></td><td>Compte les occurrences</td></tr>
+                <tr><td><code>uniq -d</code></td><td>Affiche seulement les doublons</td></tr>
+            </table>
+            
+            <h3>wc - Comptage</h3>
+            <table>
+                <tr><th>Option</th><th>Compte</th></tr>
+                <tr><td><code>wc -l</code></td><td>Lignes</td></tr>
+                <tr><td><code>wc -w</code></td><td>Mots</td></tr>
+                <tr><td><code>wc -c</code></td><td>Caractères/octets</td></tr>
+                <tr><td><code>wc</code></td><td>Les trois</td></tr>
+            </table>
+            
+            <h3>Autres filtres utiles</h3>
+            <table>
+                <tr><th>Commande</th><th>Action</th></tr>
+                <tr><td><code>head -n 10</code></td><td>10 premières lignes</td></tr>
+                <tr><td><code>tail -n 10</code></td><td>10 dernières lignes</td></tr>
+                <tr><td><code>tail -f fichier</code></td><td>Suit les ajouts en temps réel</td></tr>
+                <tr><td><code>cut -d: -f1</code></td><td>Extrait le 1er champ (sep :)</td></tr>
+                <tr><td><code>tr 'a-z' 'A-Z'</code></td><td>Traduit min → maj</td></tr>
+                <tr><td><code>tr -d 'x'</code></td><td>Supprime le caractère x</td></tr>
+            </table>
+            
+            <h3>Chaînages classiques</h3>
+            <pre>
+<span class="comment"># Compte les fichiers</span>
+<span class="prompt">$</span> ls | wc -l
+
+<span class="comment"># Compte les répertoires</span>
+<span class="prompt">$</span> ls -l | grep "^d" | wc -l
+
+<span class="comment"># Liste triée sans doublons</span>
+<span class="prompt">$</span> cat fichier | sort | uniq
+
+<span class="comment"># Top 5 des lignes les plus fréquentes</span>
+<span class="prompt">$</span> cat fichier | sort | uniq -c | sort -rn | head -5
+
+<span class="comment"># Utilisateurs du système</span>
+<span class="prompt">$</span> cut -d: -f1 /etc/passwd | sort</pre>
+        </section>
+
+        <!-- SECTION 12: FIND -->
+        <section id="find">
+            <h2>🔎 12. La commande find</h2>
+            
+            <h3>Syntaxe générale</h3>
+            <pre>find [chemin] [expression]</pre>
+            
+            <h3>Options de recherche</h3>
+            <table>
+                <tr><th>Option</th><th>Action</th><th>Exemple</th></tr>
+                <tr><td><code>-name "motif"</code></td><td>Par nom (avec globbing)</td><td><code>-name "*.c"</code></td></tr>
+                <tr><td><code>-iname "motif"</code></td><td>Par nom (ignore casse)</td><td><code>-iname "*.TXT"</code></td></tr>
+                <tr><td><code>-type f</code></td><td>Fichiers réguliers</td><td></td></tr>
+                <tr><td><code>-type d</code></td><td>Répertoires</td><td></td></tr>
+                <tr><td><code>-type l</code></td><td>Liens symboliques</td><td></td></tr>
+                <tr><td><code>-size +100k</code></td><td>Plus de 100 Ko</td><td><code>-size +1M</code></td></tr>
+                <tr><td><code>-size -100k</code></td><td>Moins de 100 Ko</td><td></td></tr>
+                <tr><td><code>-mtime -7</code></td><td>Modifié il y a moins de 7 jours</td><td></td></tr>
+                <tr><td><code>-mtime +30</code></td><td>Modifié il y a plus de 30 jours</td><td></td></tr>
+                <tr><td><code>-user alice</code></td><td>Appartient à alice</td><td></td></tr>
+                <tr><td><code>-perm 755</code></td><td>Permissions exactes</td><td></td></tr>
+                <tr><td><code>-newer ref</code></td><td>Plus récent que ref</td><td></td></tr>
+            </table>
+            
+            <h3>Actions</h3>
+            <table>
+                <tr><th>Action</th><th>Effet</th></tr>
+                <tr><td><code>-print</code></td><td>Affiche (par défaut)</td></tr>
+                <tr><td><code>-ls</code></td><td>Affiche en format ls -l</td></tr>
+                <tr><td><code>-delete</code></td><td>Supprime</td></tr>
+                <tr><td><code>-exec cmd {} \;</code></td><td>Exécute cmd pour chaque fichier</td></tr>
+            </table>
+            
+            <h3>Exemples</h3>
+            <pre>
+<span class="comment"># Tous les .c sous le répertoire courant</span>
+<span class="prompt">$</span> find . -name "*.c"
+
+<span class="comment"># Répertoires sous /home</span>
+<span class="prompt">$</span> find /home -type d
+
+<span class="comment"># Fichiers de plus de 1 Mo</span>
+<span class="prompt">$</span> find . -size +1M
+
+<span class="comment"># Fichiers modifiés depuis 7 jours</span>
+<span class="prompt">$</span> find . -mtime -7 -type f
+
+<span class="comment"># Supprimer tous les .tmp</span>
+<span class="prompt">$</span> find . -name "*.tmp" -delete
+
+<span class="comment"># Afficher le contenu des .txt</span>
+<span class="prompt">$</span> find . -name "*.txt" -exec cat {} \;
+
+<span class="comment"># Changer les permissions des .sh</span>
+<span class="prompt">$</span> find . -name "*.sh" -exec chmod +x {} \;</pre>
+            
+            <div class="tip">
+                <strong>💡 Note :</strong> Dans <code>-name "*.c"</code>, les guillemets empêchent le shell d'expanser le * avant find.
+            </div>
+        </section>
+
+        <!-- SECTION 13: PIEGES -->
+        <section id="pieges">
+            <h2>⚠️ 13. Pièges classiques du partiel</h2>
+            
+            <div class="piege">
+                <div class="piege-title">1. rm * - LA CATASTROPHE</div>
+                <p><span class="red">❌</span> <code>rm *</code> supprime TOUT le répertoire, pas un fichier nommé "*"</p>
+                <p><span class="green">✅</span> Pour supprimer "*" : <code>rm \*</code> ou <code>rm '*'</code></p>
+            </div>
+            
+            <div class="piege">
+                <div class="piege-title">2. VAR = valeur (espaces)</div>
+                <p><span class="red">❌</span> <code>VAR = valeur</code> → Erreur</p>
+                <p><span class="green">✅</span> <code>VAR=valeur</code> → PAS d'espace autour du =</p>
+            </div>
+            
+            <div class="piege">
+                <div class="piege-title">3. x sur répertoire</div>
+                <p><span class="red">❌</span> Croire que x permet d'exécuter un répertoire</p>
+                <p><span class="green">✅</span> x sur répertoire = droit de TRAVERSER (faire cd)</p>
+            </div>
+            
+            <div class="piege">
+                <div class="piege-title">4. $0 vs $1</div>
+                <p><span class="red">❌</span> Confondre $0 (nom du script) et $1 (1er argument)</p>
+                <p><span class="green">✅</span> $0 n'est PAS compté dans $#</p>
+            </div>
+            
+            <div class="piege">
+                <div class="piege-title">5. > vs >></div>
+                <p><span class="red">❌</span> <code>></code> ÉCRASE le fichier</p>
+                <p><span class="green">✅</span> <code>>></code> AJOUTE à la fin</p>
+            </div>
+            
+            <div class="piege">
+                <div class="piege-title">6. uniq sans sort</div>
+                <p><span class="red">❌</span> <code>uniq fichier</code> seul</p>
+                <p><span class="green">✅</span> <code>sort fichier | uniq</code> → TOUJOURS trier avant !</p>
+            </div>
+            
+            <div class="piege">
+                <div class="piege-title">7. chmod +x oublié</div>
+                <p><span class="red">❌</span> <code>./script.sh</code> → Permission denied</p>
+                <p><span class="green">✅</span> <code>chmod +x script.sh</code> puis <code>./script.sh</code></p>
+            </div>
+            
+            <div class="piege">
+                <div class="piege-title">8. Ordre de 2>&1</div>
+                <p><span class="red">❌</span> <code>cmd 2>&1 > fichier</code></p>
+                <p><span class="green">✅</span> <code>cmd > fichier 2>&1</code></p>
+            </div>
+            
+            <div class="piege">
+                <div class="piege-title">9. " vs '</div>
+                <p><code>"$VAR"</code> → interprète la variable</p>
+                <p><code>'$VAR'</code> → garde le texte littéral</p>
+            </div>
+            
+            <div class="piege">
+                <div class="piege-title">10. umask : soustraction</div>
+                <p>umask 022 + fichier : 666 - 022 = <strong>644</strong></p>
+                <p>umask 022 + répertoire : 777 - 022 = <strong>755</strong></p>
+            </div>
+        </section>
+
+        <!-- SECTION 14: RESUME EXPRESS -->
+        <section id="resume">
+            <h2>⚡ 14. Résumé express - À savoir par cœur</h2>
+            
+            <h3>Conversion permissions</h3>
+            <div class="formula">
+                <code>r</code>=4 &nbsp; <code>w</code>=2 &nbsp; <code>x</code>=1 &nbsp; <code>-</code>=0
+            </div>
+            
+            <div class="grid-2">
+                <div class="card">
+                    <h4>Permissions courantes</h4>
+                    <p><code>755</code> = rwxr-xr-x (exécutable)</p>
+                    <p><code>644</code> = rw-r--r-- (fichier normal)</p>
+                    <p><code>700</code> = rwx------ (privé)</p>
+                    <p><code>750</code> = rwxr-x--- (groupe)</p>
+                </div>
+                <div class="card">
+                    <h4>Redirections</h4>
+                    <p><code>></code> = écrase</p>
+                    <p><code>>></code> = ajoute</p>
+                    <p><code><</code> = entrée depuis fichier</p>
+                    <p><code>|</code> = pipe</p>
+                    <p><code>2>&1</code> = erreurs → sortie</p>
+                </div>
+            </div>
+            
+            <h3>Variables spéciales</h3>
+            <table>
+                <tr><td><code>$0</code></td><td>Nom du script</td><td><code>$#</code></td><td>Nombre d'args</td></tr>
+                <tr><td><code>$1-$9</code></td><td>Arguments</td><td><code>$?</code></td><td>Code retour</td></tr>
+                <tr><td><code>$*</code></td><td>Tous les args</td><td><code>$$</code></td><td>PID</td></tr>
+            </table>
+            
+            <h3>Commandes essentielles</h3>
+            <pre>
+pwd, cd, ls -la          <span class="comment"># Navigation</span>
+cat, cp, mv, rm, mkdir   <span class="comment"># Fichiers</span>
+chmod, chown, umask      <span class="comment"># Permissions</span>
+grep, sort, uniq, wc     <span class="comment"># Filtres</span>
+find . -name "*.c"       <span class="comment"># Recherche</span>
+| > >> < 2>&1            <span class="comment"># Redirections</span></pre>
+            
+            <h3>Checklist avant le partiel</h3>
+            <ul>
+                <li>✅ Je sais convertir rwxr-x--- en 750</li>
+                <li>✅ Je sais interpréter une sortie ls -l complète</li>
+                <li>✅ Je connais la différence > et >></li>
+                <li>✅ Je sais utiliser les pipes (cmd1 | cmd2)</li>
+                <li>✅ Je connais $0, $1, $#, $?</li>
+                <li>✅ Je sais que VAR=valeur (sans espace !)</li>
+                <li>✅ Je sais calculer umask</li>
+                <li>✅ Je connais les pièges classiques</li>
+            </ul>
+            
+            <div class="exam-box" style="text-align: center; font-size: 1.2rem;">
+                <strong>🎯 Bonne chance pour ton partiel !</strong><br>
+                Tu as toutes les cartes en main pour avoir 20/20 💪
+            </div>
+        </section>
+        
+        <footer style="text-align: center; padding: 30px; color: #666;">
+            <p>Fiche de révision UNIX - ENSISA 2025</p>
+            <p>Ctrl+P pour imprimer 🖨️</p>
+        </footer>
+    </div>
+</body>
+</html>
